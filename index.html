@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Primal Peptides</title>
+  <meta name="description" content="Primal Peptides — curated peptide research supplies with simple Bitcoin checkout." />
+  <style>
+    :root{
+      --bg:#0b0f14; --card:#101824; --muted:#9bb0c6; --text:#e8f0fb;
+      --line:rgba(255,255,255,.08); --accent:#7dd3fc; --accent2:#a78bfa;
+      --danger:#fb7185;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(125,211,252,.18), transparent 60%),
+                  radial-gradient(900px 500px at 80% 10%, rgba(167,139,250,.16), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .wrap{max-width:1100px; margin:0 auto; padding:26px}
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:14px 0 24px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; text-decoration:none;
+    }
+    .logo{
+      width:42px;height:42px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(125,211,252,.9), rgba(167,139,250,.9));
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .brand b{letter-spacing:.2px}
+    .pill{
+      font-size:12px; padding:8px 10px; border:1px solid var(--line); border-radius:999px;
+      color:var(--muted); background: rgba(255,255,255,.03);
+    }
+    .hero{
+      display:grid; grid-template-columns: 1.25fr .75fr; gap:20px; align-items:stretch;
+      margin: 10px 0 26px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+    }
+    .hero .left{padding:26px}
+    .hero h1{margin:0 0 10px; font-size:42px; line-height:1.1}
+    .hero p{margin:0 0 16px; color:var(--muted); font-size:16px; max-width:56ch}
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .btn{
+      border:1px solid var(--line); border-radius:14px;
+      padding:12px 14px; text-decoration:none; font-weight:600;
+      background: rgba(255,255,255,.04);
+      display:inline-flex; align-items:center; gap:10px;
+    }
+    .btn.primary{
+      border-color: rgba(125,211,252,.35);
+      background: linear-gradient(135deg, rgba(125,211,252,.2), rgba(167,139,250,.18));
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .hero .right{padding:20px}
+    .stat{
+      display:flex; flex-direction:column; gap:8px;
+      padding:16px; border-radius:16px; border:1px solid var(--line);
+      background: rgba(0,0,0,.12); margin-bottom:12px;
+    }
+    .stat small{color:var(--muted)}
+    .stat b{font-size:18px}
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+      margin: 28px 0 12px;
+    }
+    .sectionTitle h2{margin:0; font-size:22px}
+    .sectionTitle span{color:var(--muted); font-size:13px}
+    .grid{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:14px;
+    }
+    .product{
+      padding:16px;
+    }
+    .product h3{margin:10px 0 6px; font-size:16px}
+    .product p{margin:0 0 10px; color:var(--muted); font-size:13px}
+    .tagRow{display:flex; gap:8px; flex-wrap:wrap}
+    .tag{
+      font-size:12px; padding:6px 9px; border-radius:999px;
+      border:1px solid var(--line); color:var(--muted);
+      background: rgba(255,255,255,.03);
+    }
+    .priceRow{display:flex; align-items:center; justify-content:space-between; margin-top:14px}
+    .price{font-weight:800}
+    .miniBtn{
+      font-size:12px; padding:9px 10px; border-radius:12px;
+      border:1px solid var(--line); background: rgba(255,255,255,.04);
+      cursor:pointer; color:var(--text);
+    }
+    .miniBtn:hover{transform: translateY(-1px)}
+    .checkout{
+      padding:18px;
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:14px;
+      align-items:start;
+    }
+    .box{
+      border:1px solid var(--line); border-radius:16px; padding:14px;
+      background: rgba(0,0,0,.12);
+    }
+    .label{color:var(--muted); font-size:12px; margin-bottom:6px}
+    .addr{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New";
+      font-size:13px; word-break:break-all;
+      padding:12px; border-radius:14px; border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      margin:0 0 10px;
+    }
+    .note{color:var(--muted); font-size:13px; margin:8px 0 0}
+    .warn{
+      border:1px solid rgba(251,113,133,.25);
+      background: rgba(251,113,133,.08);
+      color: #ffd6de;
+      padding:12px; border-radius:16px; font-size:13px;
+    }
+    details{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px 14px;
+      background: rgba(255,255,255,.03);
+    }
+    details + details{margin-top:10px}
+    summary{cursor:pointer; font-weight:700}
+    .foot{
+      margin:26px 0 10px;
+      color:var(--muted);
+      font-size:12px;
+      border-top:1px solid var(--line);
+      padding-top:16px;
+    }
+    .toast{
+      position: fixed; left:50%; transform: translateX(-50%);
+      bottom: 18px;
+      background: rgba(10,14,20,.92);
+      border:1px solid var(--line);
+      padding:10px 12px;
+      border-radius:999px;
+      font-size:13px;
+      color: var(--text);
+      display:none;
+      box-shadow: 0 14px 50px rgba(0,0,0,.45);
+      z-index:9999;
+    }
+    @media (max-width: 980px){
+      .hero{grid-template-columns: 1fr}
+      .grid{grid-template-columns: 1fr}
+      .checkout{grid-template-columns: 1fr}
+      .hero h1{font-size:34px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top" aria-label="Primal Peptides home">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <b>Primal Peptides</b><br/>
+          <span class="pill">Bitcoin checkout • simple & direct</span>
+        </div>
+      </a>
+      <div class="pill">Support: support@yourdomain.com</div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="card left">
+          <h1>Curated peptide research supplies.<br/>Simple Bitcoin checkout.</h1>
+          <p>
+            Primal Peptides provides a streamlined way to request peptide research supplies with
+            clear product listings, straightforward instructions, and a direct Bitcoin checkout flow.
+          </p>
+          <div class="ctaRow">
+            <a class="btn primary" href="#catalog">Browse catalog</a>
+            <a class="btn" href="#checkout">Bitcoin checkout</a>
+            <a class="btn" href="#faq">FAQs</a>
+          </div>
+          <p class="note" style="margin-top:14px;">
+            <b>Important:</b> Content is informational only. No medical advice. No therapeutic claims.
+          </p>
+        </div>
+
+        <div class="card right">
+          <div class="stat">
+            <small>Ordering</small>
+            <b>1) Choose items → 2) Send BTC → 3) Email receipt</b>
+          </div>
+          <div class="stat">
+            <small>Checkout method</small>
+            <b>Bitcoin address (copy + QR)</b>
+          </div>
+          <div class="stat">
+            <small>Quality note</small>
+            <b>Batch details available on request</b>
+          </div>
+          <div class="warn">
+            <b>Compliance notice:</b> You are responsible for ensuring any purchase is legal in your
+            jurisdiction. We do not provide guidance on evading laws or regulations.
+          </div>
+        </div>
+      </section>
+
+      <div class="sectionTitle" id="catalog">
+        <h2>Catalog</h2>
+        <span>Replace these placeholders with your actual SKUs and pricing</span>
+      </div>
+
+      <section class="grid">
+        <div class="card product">
+          <div class="tagRow">
+            <span class="tag">Research</span><span class="tag">Lyophilised</span><span class="tag">Vial</span>
+          </div>
+          <h3>Product A (Placeholder)</h3>
+          <p>Short description (eg. format, mg, storage guidance). Keep it neutral and non-medical.</p>
+          <div class="priceRow">
+            <div class="price">$—</div>
+            <button class="miniBtn" onclick="addToOrder('Product A (Placeholder)')">Add to order</button>
+          </div>
+        </div>
+
+        <div class="card product">
+          <div class="tagRow">
+            <span class="tag">Research</span><span class="tag">Peptide</span><span class="tag">Vial</span>
+          </div>
+          <h3>Product B (Placeholder)</h3>
+          <p>Short description. Add your own shipping notes if relevant.</p>
+          <div class="priceRow">
+            <div class="price">$—</div>
+            <button class="miniBtn" onclick="addToOrder('Product B (Placeholder)')">Add to order</button>
+          </div>
+        </div>
+
+        <div class="card product">
+          <div class="tagRow">
+            <span class="tag">Research</span><span class="tag">Bundle</span><span class="tag">Save</span>
+          </div>
+          <h3>Protocol Bundle (Placeholder)</h3>
+          <p>Bundle description. Avoid disease/therapy claims.</p>
+          <div class="priceRow">
+            <div class="price">$—</div>
+            <button class="miniBtn" onclick="addToOrder('Protocol Bundle (Placeholder)')">Add to order</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="sectionTitle" id="checkout" style="margin-top:30px;">
+        <h2>Bitcoin checkout</h2>
+        <span>Copy address, send BTC, then email proof of payment</span>
+      </div>
+
+      <section class="card checkout">
+        <div class="box">
+          <div class="label">Your selected items</div>
+          <div class="addr" id="orderBox">No items selected yet.</div>
+
+          <div class="label">Bitcoin address</div>
+          <div class="addr" id="btcAddress">YOUR_BTC_ADDRESS_HERE</div>
+
+          <div class="ctaRow" style="margin:0;">
+            <button class="btn primary" type="button" onclick="copyBTC()">Copy BTC address</button>
+            <a class="btn" id="btcLink" href="bitcoin:YOUR_BTC_ADDRESS_HERE" target="_blank" rel="noopener">
+              Open in wallet
+            </a>
+            <button class="btn" type="button" onclick="clearOrder()">Clear order</button>
+          </div>
+
+          <p class="note">
+            After sending BTC, email your receipt/screenshot + delivery details to:
+            <b>support@yourdomain.com</b>
+          </p>
+
+          <div class="warn" style="margin-top:12px;">
+            <b>Important:</b> Always double-check the address before sending. Bitcoin transactions are irreversible.
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="label">QR code (optional)</div>
+          <!-- Option A (simple): use a QR generator service. Replace BTC address and keep/adjust size. -->
+          <img
+            id="qrImg"
+            alt="Bitcoin address QR code"
+            style="width:100%; max-width:320px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.03); padding:10px;"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=bitcoin:YOUR_BTC_ADDRESS_HERE"
+          />
+          <p class="note">
+            If you prefer not to load external QR images, remove the QR section and keep “Copy address”.
+          </p>
+
+          <div class="label" style="margin-top:14px;">Shipping note</div>
+          <div class="warn">
+            Add your shipping policy here (dispatch times, tracking, regions served, returns).
+          </div>
+        </div>
+      </section>
+
+      <div class="sectionTitle" id="faq">
+        <h2>FAQs</h2>
+        <span>Clear expectations + compliance protection</span>
+      </div>
+
+      <section>
+        <details>
+          <summary>What is Primal Peptides?</summary>
+          <p class="note">
+            We provide a streamlined way to request peptide research supplies and view basic product information.
+            We do not provide medical advice or personalised treatment guidance.
+          </p>
+        </details>
+
+        <details>
+          <summary>Do you provide dosing or medical advice?</summary>
+          <p class="note">
+            No. This site is for informational and ordering logistics only. Speak with a qualified medical
+            professional for health decisions.
+          </p>
+        </details>
+
+        <details>
+          <summary>What does “research use only” mean?</summary>
+          <p class="note">
+            Replace with your exact positioning. If you are selling research-only materials, state that clearly,
+            and avoid any therapeutic claims.
+          </p>
+        </details>
+
+        <details>
+          <summary>How does Bitcoin checkout work?</summary>
+          <p class="note">
+            Select items, copy the BTC address, send payment from your wallet, then email proof of payment
+            along with delivery details.
+          </p>
+        </details>
+      </section>
+
+      <section class="foot">
+        <p>
+          <b>Disclaimers:</b> This website content is provided for general information only and is not medical advice.
+          Products (if sold) are subject to local laws and regulations. You are responsible for ensuring compliance
+          in your jurisdiction. No diagnosis, treatment, or cure claims are made.
+        </p>
+        <p>
+          © <span id="year"></span> Primal Peptides. All rights reserved.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    const order = [];
+
+    function addToOrder(name){
+      order.push(name);
+      renderOrder();
+      toast("Added to order");
+      location.hash = "#checkout";
+    }
+
+    function clearOrder(){
+      order.length = 0;
+      renderOrder();
+      toast("Order cleared");
+    }
+
+    function renderOrder(){
+      const el = document.getElementById("orderBox");
+      if(order.length === 0){
+        el.textContent = "No items selected yet.";
+        return;
+      }
+      el.textContent = order.map((x,i)=> `${i+1}. ${x}`).join("\n");
+    }
+
+    function copyBTC(){
+      const addr = document.getElementById("btcAddress").textContent.trim();
+      navigator.clipboard.writeText(addr).then(()=>{
+        toast("BTC address copied");
+      }).catch(()=>{
+        toast("Copy failed — select & copy manually");
+      });
+    }
+
+    function toast(msg){
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(()=> t.style.display="none", 2200);
+    }
+
+    // Set year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
